@@ -4,7 +4,13 @@ import { ABOUT } from "../data/about";
 // TODO: swap for your own photo, e.g. `import profile from "../assets/profile.jpg";`
 import profile from "../assets/profile.svg";
 
-const { name, role, location, bio, skills, tech } = ABOUT;
+const { name, role, location, bio, skills, models, technologies } = ABOUT;
+
+// Pill groups shown side by side under Key skills
+const techGroups = [
+	{ label: "AI Models", items: models },
+	{ label: "Technologies", items: technologies },
+];
 ---
 
 <div class="grid items-start gap-10 md:grid-cols-[auto_1fr] md:gap-14">
@@ -37,7 +43,7 @@ const { name, role, location, bio, skills, tech } = ABOUT;
 		</div>
 
 		<dl class="grid gap-6 sm:grid-cols-2">
-			<div class="space-y-3">
+			<div class="space-y-3 sm:col-span-2">
 				<dt class="font-mono text-xs uppercase tracking-[0.2em] text-muted">Key skills</dt>
 				<dd>
 					<ul class="flex flex-wrap justify-center gap-2 md:justify-start">
@@ -49,20 +55,22 @@ const { name, role, location, bio, skills, tech } = ABOUT;
 					</ul>
 				</dd>
 			</div>
-			<div class="space-y-3">
-				<dt class="font-mono text-xs uppercase tracking-[0.2em] text-muted">Tech</dt>
-				<dd>
-					<ul class="flex flex-wrap justify-center gap-2 md:justify-start">
-						{
-							tech.map((item) => (
-								<li class="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs text-accent-soft">
-									{item}
-								</li>
-							))
-						}
-					</ul>
-				</dd>
-			</div>
+			{
+				techGroups.map(({ label, items }) => (
+					<div class="space-y-3">
+						<dt class="font-mono text-xs uppercase tracking-[0.2em] text-muted">{label}</dt>
+						<dd>
+							<ul class="flex flex-wrap justify-center gap-2 md:justify-start">
+								{items.map((item) => (
+									<li class="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs text-accent-soft">
+										{item}
+									</li>
+								))}
+							</ul>
+						</dd>
+					</div>
+				))
+			}
 		</dl>
 	</div>
 </div>

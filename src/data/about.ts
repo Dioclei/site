@@ -1,14 +1,14 @@
 // Content for the About section on the home page.
-// TODO: replace all of this with your own details.
 
 export const ABOUT = {
-	name: "Your Name",
-	role: "Software Engineer",
-	location: "Somewhere on Earth",
+	name: "Jason Lee Jia Xuan",
+	role: "Machine Learning Engineer",
+	location: "Singapore",
 	bio: [
-		"Placeholder bio. A couple of sentences about who you are, what you build, and what you care about. Keep it short and specific.",
-		"A second paragraph for what you're currently working on or exploring, or what kind of opportunities you're open to.",
+		"Hi there! I'm an aspiring machine learning engineer who enjoys tinkering with machine learning models and diving deep into real world problems.",
+		"I'm currently doing a machine learning engineer internship with Cynapse.ai, and am open to AI/ML modelling and engineering work.",
 	],
-	skills: ["Frontend architecture", "API design", "UI/UX", "Performance", "Developer tooling"],
-	tech: ["TypeScript", "Vue", "Astro", "Tailwind CSS", "Node.js", "Cloudflare Workers", "PostgreSQL", "Git"],
+	skills: ["Computer Vision", "Large Language Models", "AI/ML Engineering", "Data Engineering", "Data Science and Analytics"],
+	models: ["YOLO", "RF-DETR", "SAM3", "CLIP"],
+	technologies: ["Python", "Matplotlib", "Pandas", "OpenCV", "PostgreSQL", "Git"],
 };
