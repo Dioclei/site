@@ -1,5 +1,4 @@
-type Runtime = import("@astrojs/cloudflare").Runtime<Env>;
+/// <reference path="../worker-configuration.d.ts" />
 
-declare namespace App {
-  interface Locals extends Runtime {}
-}
+// Cloudflare bindings are read via `import { env } from "cloudflare:workers"`.
+// Their types come from worker-configuration.d.ts (regenerate with `npm run cf-typegen`).

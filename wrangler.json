@@ -1,8 +1,9 @@
 {
+	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "site",
-	"compatibility_date": "2025-10-08",
+	"compatibility_date": "2026-11-01",
 	"compatibility_flags": ["nodejs_compat"],
-	"main": "./dist/_worker.js/index.js",
+	"main": "@astrojs/cloudflare/entrypoints/server",
 	"assets": {
 		"directory": "./dist",
 		"binding": "ASSETS"
