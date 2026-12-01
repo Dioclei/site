@@ -15,14 +15,20 @@ async function ping() {
 </script>
 
 <template>
-	<div class="not-prose my-6 rounded-xl border border-slate-200 p-4">
-		<button
-			class="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
-			:disabled="loading"
-			@click="ping"
-		>
-			{{ loading ? "Calling…" : "Call /api/hello" }}
-		</button>
-		<pre v-if="data" class="mt-3 text-sm text-slate-700">{{ data }}</pre>
+	<div class="rounded-2xl border border-line bg-surface/70 p-5 backdrop-blur-sm">
+		<div class="flex items-center justify-between gap-4">
+			<span class="font-mono text-xs uppercase tracking-[0.2em] text-muted">GET /api/hello</span>
+			<button
+				class="rounded-full border border-accent/50 bg-accent/15 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-accent-soft transition hover:bg-accent/25 hover:shadow-[0_0_24px_rgb(77_124_255/0.35)] disabled:opacity-50"
+				:disabled="loading"
+				@click="ping"
+			>
+				{{ loading ? "Calling…" : "Send" }}
+			</button>
+		</div>
+		<pre
+			v-if="data"
+			class="mt-4 overflow-x-auto rounded-lg border border-line bg-void/80 p-3 font-mono text-xs leading-relaxed text-accent-soft"
+		>{{ JSON.stringify(data, null, 2) }}</pre>
 	</div>
 </template>

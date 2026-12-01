@@ -1,0 +1,29 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+
+interface Props {
+	/** Page title; the site name is appended automatically. */
+	title?: string;
+	description?: string;
+	image?: string;
+}
+
+const { title, description = SITE_DESCRIPTION, image } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={fullTitle} description={description} image={image} />
+	</head>
+	<body>
+		<div class="space-backdrop" aria-hidden="true" transition:persist></div>
+		<Header />
+		<main class="mx-auto w-full max-w-5xl px-6 pb-32 pt-16 sm:pt-24">
+			<slot />
+		</main>
+	</body>
+</html>
