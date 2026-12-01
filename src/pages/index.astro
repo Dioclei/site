@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
+import About from "../components/About.astro";
 import Timeline from "../components/Timeline.astro";
 import HelloApi from "../components/HelloApi.vue";
 
@@ -10,7 +11,17 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft)).so
 ---
 
 <Layout>
-	<section aria-labelledby="projects-heading">
+	<section aria-labelledby="about-heading">
+		<h2
+			id="about-heading"
+			class="mb-12 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted"
+		>
+			About
+		</h2>
+		<About />
+	</section>
+
+	<section class="mt-32" aria-labelledby="projects-heading">
 		<h2
 			id="projects-heading"
 			class="mb-12 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted"
