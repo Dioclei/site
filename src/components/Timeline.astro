@@ -1,54 +1,58 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { PROJECT_CARD_VARIANT, PROJECT_CHIP_STYLE } from "../consts";
+import { CARDS, type CardVariant } from "./cards";
+import type { ChipStyle } from "./cards/chipStyles";
 
 interface Props {
 	projects: CollectionEntry<"projects">[];
+	/** Which card design to use (see src/components/cards/). */
+	variant?: CardVariant;
+	/** Style for the model chips (cards that show them). */
+	chipStyle?: ChipStyle;
 }
 
-const { projects } = Astro.props;
-
-const formatDate = (date: Date) =>
-	date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const { projects, variant = PROJECT_CARD_VARIANT, chipStyle = PROJECT_CHIP_STYLE } = Astro.props;
+const Card = CARDS[variant];
 ---
 
 <ol class="relative">
 	<!-- The rail: left edge on mobile, centered on desktop -->
 	<div
 		aria-hidden="true"
-		class="absolute inset-y-0 left-4 w-px bg-linear-to-b from-accent/70 via-line to-transparent md:left-1/2"
+		class="absolute inset-y-0 left-4 w-0.5 -translate-x-1/2 rounded-full bg-linear-to-b from-accent/60 via-apricot/50 to-transparent md:left-1/2"
 	>
 	</div>
 
 	{
 		projects.map((project, i) => {
-			const { title, summary, date, tags } = project.data;
 			const cardOnRight = i % 2 === 1;
 			return (
 				<li
 					id={project.id}
 					class:list={[
-						"reveal relative scroll-mt-28 pb-6 pl-12 last:pb-0 md:grid md:grid-cols-2 md:gap-16 md:pl-0",
+						"reveal relative scroll-mt-28 pb-8 pl-12 last:pb-0 md:grid md:grid-cols-2 md:gap-16 md:pl-0",
 						// On desktop, pull each card up so the zig-zag interlocks
-						i > 0 && "md:-mt-20",
+						i > 0 && "md:-mt-24",
 					]}
 				>
 					<div class:list={["relative", cardOnRight && "md:col-start-2"]}>
 						{/*
-							Glowing node + connector, vertically centered on the card.
+							Dot + connector, vertically centered on the card.
 							The rail sits 2rem outside the card's edge (left on mobile,
 							toward the center on desktop).
 						*/}
 						<span
 							aria-hidden="true"
 							class:list={[
-								"absolute top-1/2 right-full h-px w-8 bg-linear-to-r from-accent/70 to-accent/10",
-								!cardOnRight && "md:right-auto md:left-full md:bg-linear-to-l",
+								"absolute top-1/2 right-full w-8 border-t-2 border-dotted border-apricot",
+								!cardOnRight && "md:right-auto md:left-full",
 							]}
 						/>
 						<span
 							aria-hidden="true"
 							class:list={[
-								"absolute top-1/2 -left-8 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_4px_var(--color-void),0_0_18px_4px_rgb(77_124_255/0.6)]",
+								"absolute top-1/2 -left-8 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-page bg-accent shadow-[0_0_0_4px_var(--color-peach)]",
 								!cardOnRight && "md:left-auto md:-right-8 md:translate-x-1/2",
 							]}
 						/>
@@ -56,32 +60,9 @@ const formatDate = (date: Date) =>
 						{/* TODO: point this at /projects/{id} once project pages exist */}
 						<a
 							href={`#${project.id}`}
-							class="group block overflow-hidden rounded-2xl border border-line bg-surface/70 backdrop-blur-sm transition duration-500 ease-out-expo hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_20px_60px_-20px_rgb(77_124_255/0.45)]"
+							class="group block transition duration-500 ease-out-expo hover:-translate-y-1"
 						>
-						<div class="space-y-2 px-5 py-4">
-							<time datetime={date.toISOString()} class="block font-mono text-xs uppercase tracking-[0.2em] text-muted">
-								{formatDate(date)}
-							</time>
-							<h3 class="flex items-center gap-2 text-lg font-medium tracking-tight text-ink">
-								{title}
-								<span
-									aria-hidden="true"
-									class="text-accent opacity-0 transition duration-300 group-hover:translate-x-1 group-hover:opacity-100"
-								>
-									→
-								</span>
-							</h3>
-							<p class="text-sm leading-relaxed text-muted">{summary}</p>
-							{tags.length > 0 && (
-								<ul class="flex flex-wrap gap-2 pt-1">
-									{tags.map((tag) => (
-										<li class="rounded-full border border-line px-2.5 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-accent-soft/80">
-											{tag}
-										</li>
-									))}
-								</ul>
-							)}
-						</div>
+							<Card project={project} index={i} side={cardOnRight ? "right" : "left"} chipStyle={chipStyle} />
 						</a>
 					</div>
 				</li>

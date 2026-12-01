@@ -5,6 +5,8 @@ date: 2025-03-08
 cover: ../../assets/projects/grid.svg
 coverAlt: Rotated blue square over a dot grid
 tags: [Placeholder, Tooling]
+models: [RF-DETR, YOLO, Linear Regression]
+tech: [Python, Pandas, Git]
 ---
 
 The full writeup for this project goes here.

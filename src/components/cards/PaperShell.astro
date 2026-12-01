@@ -1,0 +1,31 @@
+---
+// Shared "cookbook page" shell: white paper card, washi tape, slight wobble that
+// straightens on hover. Card layouts put their content in the slot.
+import { tilt } from "./types";
+
+interface Props {
+	index: number;
+	/** Extra classes for the card (e.g. to change padding or overflow). */
+	class?: string;
+}
+
+const { index, class: className = "px-6 pt-7 pb-6" } = Astro.props;
+---
+
+<article
+	class:list={[
+		"relative rounded-lg bg-paper shadow-[0_1px_2px_rgb(120_70_30/0.08),0_18px_40px_-22px_rgb(120_70_30/0.5)] ring-1 ring-line transition-[rotate,box-shadow] duration-900 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:rotate-0 group-hover:shadow-[0_1px_2px_rgb(120_70_30/0.08),0_26px_50px_-22px_rgb(120_70_30/0.55)]",
+		tilt(index),
+		className,
+	]}
+>
+	<!-- Washi tape -->
+	<span
+		aria-hidden="true"
+		class:list={[
+			"absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 bg-butter/85 shadow-sm",
+			index % 2 ? "rotate-2" : "-rotate-3",
+		]}
+	></span>
+	<slot />
+</article>

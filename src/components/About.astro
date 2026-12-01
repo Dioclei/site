@@ -14,11 +14,11 @@ const techGroups = [
 ---
 
 <div class="grid items-start gap-10 md:grid-cols-[auto_1fr] md:gap-14">
-	<!-- Photo with a soft blue halo -->
+	<!-- Photo framed like a print, with a soft peach halo -->
 	<div class="relative mx-auto w-40 sm:w-48 md:mx-0 md:w-56">
 		<div
 			aria-hidden="true"
-			class="absolute -inset-4 rounded-3xl bg-accent/20 blur-3xl"
+			class="absolute -inset-4 rounded-3xl bg-peach/80 blur-3xl"
 		>
 		</div>
 		<Image
@@ -26,14 +26,14 @@ const techGroups = [
 			alt={`Photo of ${name}`}
 			width={448}
 			loading="eager"
-			class="relative aspect-4/5 w-full rounded-2xl border border-line object-cover"
+			class="relative aspect-4/5 w-full rounded-2xl border-[6px] border-paper object-cover shadow-[0_18px_40px_-18px_rgb(120_70_30/0.45)]"
 		/>
 	</div>
 
 	<div class="space-y-8 text-center md:text-left">
 		<div class="space-y-2">
 			<h1 class="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{name}</h1>
-			<p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-soft">
+			<p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-deep">
 				{role}<span class="hidden text-muted sm:inline"> · </span><span class="mt-1 block text-muted sm:mt-0 sm:inline">{location}</span>
 			</p>
 		</div>
@@ -49,7 +49,7 @@ const techGroups = [
 					<ul class="flex flex-wrap justify-center gap-2 md:justify-start">
 						{
 							skills.map((skill) => (
-								<li class="rounded-full border border-line bg-surface/70 px-3 py-1 text-sm text-ink">{skill}</li>
+								<li class="rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink">{skill}</li>
 							))
 						}
 					</ul>
@@ -62,7 +62,7 @@ const techGroups = [
 						<dd>
 							<ul class="flex flex-wrap justify-center gap-2 md:justify-start">
 								{items.map((item) => (
-									<li class="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs text-accent-soft">
+									<li class="rounded-full border border-apricot/60 bg-accent-soft px-3 py-1 font-mono text-xs text-accent-deep">
 										{item}
 									</li>
 								))}

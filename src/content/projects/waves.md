@@ -5,6 +5,8 @@ date: 2025-11-20
 cover: ../../assets/projects/waves.svg
 coverAlt: Layered blue sine waves
 tags: [Placeholder, API]
+models: [SAM3]
+tech: [Python, OpenCV]
 ---
 
 The full writeup for this project goes here.

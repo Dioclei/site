@@ -1,0 +1,45 @@
+---
+// 4 — Restaurant menu: centered serif, double-ruled frame, tech listed as "served with".
+import { formatDate, recipeNumber, type CardProps } from "./types";
+
+type Props = CardProps;
+const { project, index } = Astro.props;
+const { title, summary, date, models, tech: otherTech } = project.data;
+const tech = [...models, ...otherTech];
+---
+
+<article
+	class="rounded-xl bg-surface p-2 shadow-[0_16px_40px_-24px_rgb(120_70_30/0.5)] ring-1 ring-line transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-22px_rgb(120_70_30/0.55)]"
+>
+	<div class="rounded-lg border-[3px] border-double border-apricot/70 px-6 py-6 text-center">
+		<p class="kicker text-accent-deep!">
+			<span aria-hidden="true">✦ </span>Course {recipeNumber(index)}<span aria-hidden="true"> ✦</span>
+		</p>
+
+		<h3 class="mt-3 text-3xl font-medium italic tracking-tight text-ink">{title}</h3>
+		<p class="mx-auto mt-3 max-w-sm font-serif text-[0.95rem] leading-relaxed text-muted italic">{summary}</p>
+
+		{
+			tech.length > 0 && (
+				<div class="mt-5">
+					<p class="kicker">Served with</p>
+					<p class="mt-1.5 text-sm text-ink">
+						{tech.map((item, i) => (
+							<>
+								{i > 0 && <span aria-hidden="true" class="mx-1.5 text-apricot">·</span>}
+								<span>{item}</span>
+							</>
+						))}
+					</p>
+				</div>
+			)
+		}
+
+		<!-- "Season .......... Sep 2026" -->
+		<div class="mt-5 flex items-baseline gap-2 text-sm">
+			<span class="font-serif italic text-muted">Season</span>
+			<span aria-hidden="true" class="flex-1 translate-y-[-0.2rem] border-b border-dotted border-muted/50"></span>
+			<time datetime={date.toISOString()} class="font-mono text-xs text-accent-deep">{formatDate(date)}</time>
+		</div>
+	</div>
+</article>

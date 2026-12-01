@@ -1,34 +1,57 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@import "@fontsource-variable/space-grotesk";
-@import "@fontsource-variable/jetbrains-mono";
+/* Fraunces "full" includes the SOFT + optical-size axes used for the cookbook headings */
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+@import "@fontsource-variable/caveat";
 
 /*
   Design tokens. Every value here becomes a Tailwind utility,
   e.g. --color-accent -> bg-accent / text-accent / border-accent.
 */
 @theme {
-	--font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+	--font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+	--font-mono: "DM Mono", ui-monospace, monospace;
+	--font-hand: "Caveat Variable", cursive;
 
-	--color-void: #030407; /* page background */
-	--color-surface: #0a0c12; /* cards */
-	--color-line: #1a1f2b; /* borders, timeline rail */
-	--color-ink: #e6e9f0; /* body text */
-	--color-muted: #7c8599; /* secondary text */
+	/* Neutrals: warm paper and espresso ink */
+	--color-page: #fbf4ea; /* page background */
+	--color-surface: #fffaf3; /* cards */
+	--color-paper: #fffdf9; /* bright "cookbook page" white */
+	--color-line: #ecdccb; /* borders, timeline rail */
+	--color-ink: #3b2a20; /* body text */
+	--color-muted: #8a7263; /* secondary text */
 
-	--color-accent: #4d7cff; /* primary blue */
-	--color-accent-soft: #8fb0ff;
-	--color-accent-deep: #1c3fd1;
+	/* Accent: terracotta orange */
+	--color-accent: #e2733a;
+	--color-accent-soft: #ffe1cc; /* tinted fills */
+	--color-accent-deep: #b4521f; /* accent text on light backgrounds */
+
+	/* Pastels for variety */
+	--color-peach: #ffd3b6;
+	--color-apricot: #fbb98a;
+	--color-butter: #fbe8a6;
+	--color-sage: #cddbb8;
+	--color-blush: #f6c9c2;
+
+	/* Complementary blues (periwinkle), used sparingly against the oranges */
+	--color-blue: #5b82d9;
+	--color-sky: #9cc0f2;
+	--color-blue-soft: #dfe9fb;
+	--color-blue-deep: #3557a3;
 
 	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
 	html {
-		color-scheme: dark;
-		background-color: var(--color-void);
+		color-scheme: light;
+		background-color: var(--color-page);
 		color: var(--color-ink);
 		font-family: var(--font-sans);
 		-webkit-font-smoothing: antialiased;
@@ -39,9 +62,17 @@
 		min-height: 100dvh;
 	}
 
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-serif);
+		/* Rounder, friendlier Fraunces */
+		font-variation-settings: "SOFT" 100, "WONK" 0;
+	}
+
 	::selection {
-		background: color-mix(in oklab, var(--color-accent) 45%, transparent);
-		color: white;
+		background: var(--color-peach);
+		color: var(--color-ink);
 	}
 
 	:focus-visible {
@@ -51,73 +82,61 @@
 	}
 }
 
-/*
-  Fixed backdrop: two layers of tiny stars plus a soft blue nebula glow.
-  Pure CSS, no images. Sits behind everything (z-index: -1).
-*/
 @layer components {
-	.space-backdrop {
+	/*
+	  Fixed backdrop: soft pastel blobs plus a faint paper grain.
+	  Pure CSS, sits behind everything (z-index: -1).
+	*/
+	.warm-backdrop {
 		position: fixed;
 		inset: 0;
 		z-index: -1;
 		pointer-events: none;
-		overflow: hidden;
 		background:
-			radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklab, var(--color-accent-deep) 22%, transparent), transparent 70%),
-			radial-gradient(50rem 35rem at -10% 110%, color-mix(in oklab, var(--color-accent) 10%, transparent), transparent 70%),
-			var(--color-void);
+			radial-gradient(42rem 32rem at 88% -8%, color-mix(in oklab, var(--color-peach) 70%, transparent), transparent 70%),
+			radial-gradient(36rem 28rem at -6% 38%, color-mix(in oklab, var(--color-butter) 60%, transparent), transparent 70%),
+			radial-gradient(40rem 30rem at 70% 105%, color-mix(in oklab, var(--color-blush) 55%, transparent), transparent 70%),
+			var(--color-page);
 	}
 
-	.space-backdrop::before,
-	.space-backdrop::after {
+	.warm-backdrop::after {
 		content: "";
 		position: absolute;
-		inset: -50%;
-		background-repeat: repeat;
+		inset: 0;
+		opacity: 0.35;
+		mix-blend-mode: multiply;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .32 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 	}
 
-	.space-backdrop::before {
-		background-image:
-			radial-gradient(1px 1px at 20px 30px, #fff9, transparent),
-			radial-gradient(1px 1px at 140px 90px, #fff6, transparent),
-			radial-gradient(1px 1px at 260px 170px, #fff8, transparent),
-			radial-gradient(1px 1px at 330px 40px, #fff5, transparent),
-			radial-gradient(1px 1px at 90px 260px, #fff7, transparent),
-			radial-gradient(1px 1px at 210px 330px, #fff4, transparent);
-		background-size: 380px 380px;
-		animation: drift 240s linear infinite;
+	/*
+	  Live-switchable chip icons: each chip icon contains every shape; show only the
+	  active one. <html data-chip-icon="…"> is set by ChipIconSwitcher; without it,
+	  the server default (PROJECT_CHIP_ICON, marked .is-default) shows.
+	*/
+	.chip-shape {
+		display: none;
+	}
+	:root:not([data-chip-icon]) .chip-shape.is-default,
+	:root[data-chip-icon="network"] .chip-shape[data-shape="network"],
+	:root[data-chip-icon="triangle"] .chip-shape[data-shape="triangle"],
+	:root[data-chip-icon="square"] .chip-shape[data-shape="square"],
+	:root[data-chip-icon="hexagon"] .chip-shape[data-shape="hexagon"],
+	:root[data-chip-icon="circle"] .chip-shape[data-shape="circle"],
+	:root[data-chip-icon="cube"] .chip-shape[data-shape="cube"],
+	:root[data-chip-icon="hollow-triangle"] .chip-shape[data-shape="hollow-triangle"],
+	:root[data-chip-icon="hollow-square"] .chip-shape[data-shape="hollow-square"],
+	:root[data-chip-icon="hollow-hexagon"] .chip-shape[data-shape="hollow-hexagon"],
+	:root[data-chip-icon="hollow-circle"] .chip-shape[data-shape="hollow-circle"],
+	:root[data-chip-icon="hollow-cube"] .chip-shape[data-shape="hollow-cube"] {
+		display: inline;
 	}
 
-	.space-backdrop::after {
-		background-image:
-			radial-gradient(1.5px 1.5px at 60px 120px, #8fb0ffcc, transparent),
-			radial-gradient(1.5px 1.5px at 300px 260px, #ffffffaa, transparent),
-			radial-gradient(1.5px 1.5px at 480px 60px, #8fb0ff99, transparent);
-		background-size: 620px 620px;
-		animation:
-			drift 400s linear infinite reverse,
-			twinkle 6s ease-in-out infinite alternate;
-	}
-
-	@keyframes drift {
-		to {
-			transform: translate3d(-380px, -190px, 0);
-		}
-	}
-
-	@keyframes twinkle {
-		from {
-			opacity: 0.45;
-		}
-		to {
-			opacity: 1;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.space-backdrop::before,
-		.space-backdrop::after {
-			animation: none;
-		}
+	/* Small uppercase label used for section headings and metadata */
+	.kicker {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+		color: var(--color-muted);
 	}
 }

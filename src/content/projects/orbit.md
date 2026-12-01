@@ -1,10 +1,12 @@
 ---
-title: Orbit
-summary: Placeholder project. Replace this with a one or two sentence description of what you built and why it matters.
-date: 2026-09-01
+title: HDB Resale Prices
+summary: Predicting HDB resale prices with linear regression. A project demonstrating the strength and limitations of linear regression.
+date: 2026-07-05
 cover: ../../assets/projects/orbit.svg
 coverAlt: Abstract planet with orbit rings
-tags: [Placeholder, Web]
+tags: [Data Science and Analytics]
+models: [Linear Regression]
+tech: [Python, OpenCV, PostgreSQL]
 ---
 
 The full writeup for this project goes here.

@@ -20,6 +20,10 @@ const projects = defineCollection({
 			cover: image().optional(),
 			coverAlt: z.string().optional(),
 			tags: z.array(z.string()).default([]),
+			/** AI/ML models used (e.g. YOLO, SAM3, Linear Regression); featured prominently on the cards. */
+			models: z.array(z.string()).default([]),
+			/** Other technologies used (languages, libraries, tools). */
+			tech: z.array(z.string()).default([]),
 			/** Set to true to hide a project without deleting it. */
 			draft: z.boolean().default(false),
 		}),

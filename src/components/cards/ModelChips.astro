@@ -1,0 +1,48 @@
+---
+// Chips for a project's AI/ML models, in several styles (shared by the card layouts).
+// Hovering a chip highlights it in place (no movement or resizing).
+import ModelIcon from "./ModelIcon.astro";
+import { CHIP_STYLES, type ChipStyle, type ChipStyleDef, type IconShape } from "./chipStyles";
+
+interface Props {
+	models: string[];
+	/** Visual style of the chips (see chipStyles.ts). */
+	chipStyle?: ChipStyle;
+	/**
+	 * Fix the icon to one shape. Leave unset to use the live-switchable icon
+	 * (default PROJECT_CHIP_ICON in consts.ts, changeable with ChipIconSwitcher).
+	 */
+	icon?: IconShape;
+	class?: string;
+}
+
+const { models, chipStyle = "orange", icon, class: className } = Astro.props;
+const style: ChipStyleDef = CHIP_STYLES[chipStyle];
+---
+
+{
+	models.length > 0 && (
+		<ul class:list={["flex flex-wrap gap-2", className]} aria-label="Models">
+			{models.map((model, i) => (
+				<li
+					class:list={[
+						"flex items-center gap-1 whitespace-nowrap transition duration-200 ease-out",
+						style.chip,
+						style.hover,
+						// Stamps sit slightly crooked, alternating direction
+						style.tilt && (i % 2 ? "rotate-1" : "-rotate-1"),
+					]}
+				>
+					<ModelIcon
+						shape={icon}
+						class:list={[
+							"size-3",
+							style.icon,
+						]}
+					/>
+					{model}
+				</li>
+			))}
+		</ul>
+	)
+}

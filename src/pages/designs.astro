@@ -1,0 +1,60 @@
+---
+// Design lab: the same projects timeline rendered with every card variant.
+// Not linked from the nav. Pick a favourite and set PROJECT_CARD_VARIANT in src/consts.ts.
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Timeline from "../components/Timeline.astro";
+import type { CardVariant } from "../components/cards";
+
+const projects = (await getCollection("projects", ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const variants: { id: CardVariant; name: string; note: string }[] = [
+	{ id: 1, name: "Cookbook page", note: "White recipe card, washi tape, tech as an ingredients list." },
+	{ id: 2, name: "Glass recipe", note: "Same recipe structure in frosted glass over a pastel glow." },
+	{ id: 3, name: "Index card", note: "Ruled 3×5 card, handwritten title, tech as stamped pantry labels." },
+	{ id: 4, name: "Menu", note: "Centered serif menu entry, tech listed as “served with”." },
+	{ id: 5, name: "Project facts", note: "Nutrition-label layout with the tech as ingredient rows." },
+];
+---
+
+<Layout title="Card designs">
+	<header class="text-center">
+		<p class="kicker">Design lab</p>
+		<h1 class="mt-3 text-4xl font-medium tracking-tight sm:text-5xl">Project card designs</h1>
+		<p class="mx-auto mt-3 max-w-md text-muted">
+			Same timeline, five ways to plate it. Set your pick as
+			<code class="rounded bg-accent-soft px-1.5 py-0.5 font-mono text-sm text-accent-deep">PROJECT_CARD_VARIANT</code>
+			in <code class="font-mono text-sm">src/consts.ts</code>.
+		</p>
+
+		<nav aria-label="Variants" class="mt-8 flex flex-wrap justify-center gap-2">
+			{
+				variants.map(({ id, name }) => (
+					<a
+						href={`#variant-${id}`}
+						class="rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-ink transition hover:border-apricot hover:bg-accent-soft"
+					>
+						<span class="font-mono text-xs text-accent-deep">{id}</span> {name}
+					</a>
+				))
+			}
+		</nav>
+	</header>
+
+	{
+		variants.map(({ id, name, note }) => (
+			<section id={`variant-${id}`} class="scroll-mt-24 pt-24" aria-labelledby={`variant-${id}-title`}>
+				<div class="mb-12 text-center">
+					<p class="kicker">Variant {id}</p>
+					<h2 id={`variant-${id}-title`} class="mt-2 text-3xl font-medium tracking-tight">
+						{name}
+					</h2>
+					<p class="mt-2 font-hand text-2xl text-accent-deep">{note}</p>
+				</div>
+				<Timeline projects={projects} variant={id} />
+			</section>
+		))
+	}
+</Layout>
