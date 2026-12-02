@@ -12,22 +12,17 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft)).so
 
 <Layout>
 	<section aria-labelledby="about-heading">
-		<h2
-			id="about-heading"
-			class="kicker mb-12 text-center text-chalk-muted"
-		>
-			About
-		</h2>
+		<h2 id="about-heading" class="sr-only">About</h2>
 		<About />
 	</section>
 
 	<section class="mt-32" aria-labelledby="projects-heading">
-		<h2
-			id="projects-heading"
-			class="kicker mb-12 text-center text-chalk-muted"
-		>
-			Projects
-		</h2>
+		<header class="mb-14 space-y-3 text-center">
+			<h2 id="projects-heading" class="text-3xl font-medium tracking-tight text-chalk sm:text-4xl">
+				Here’s what I’ve been cooking
+			</h2>
+			<p class="text-chalk-muted">Notable projects, newest first</p>
+		</header>
 		<Timeline projects={projects} />
 	</section>
 
