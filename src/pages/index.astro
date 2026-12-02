@@ -11,7 +11,14 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft)).so
 ---
 
 <Layout>
-	<section aria-labelledby="about-heading">
+	<!--
+		On desktop, fill the first screen below the header and center the intro in it
+		(-mt-24 cancels main's top padding so the centering isn't pushed down)
+	-->
+	<section
+		class="md:-mt-24 md:flex md:min-h-[calc(100svh-4rem)] md:flex-col md:justify-center"
+		aria-labelledby="about-heading"
+	>
 		<h2 id="about-heading" class="sr-only">About</h2>
 		<About />
 	</section>
