@@ -1,0 +1,30 @@
+---
+// Project card on the home timeline: a paper recipe card with the project's
+// tech as one row of chips (languages → models → the rest), then the description.
+import type { CollectionEntry } from "astro:content";
+import RecipeShell from "./RecipeShell.astro";
+import TechChips from "../chips/TechChips.astro";
+import { formatDate, recipeNumber } from "./helpers";
+
+interface Props {
+	project: CollectionEntry<"projects">;
+	/** Position in the timeline (0 = newest). */
+	index: number;
+}
+
+const { project, index } = Astro.props;
+const { title, summary, date, models, tech, tags } = project.data;
+---
+
+<RecipeShell index={index}>
+	<header class="flex items-baseline justify-between gap-4">
+		<span class="kicker text-accent-deep!">Recipe Nº {recipeNumber(index)}</span>
+		<time datetime={date.toISOString()} class="kicker">{formatDate(date)}</time>
+	</header>
+
+	<h3 class="mt-3 text-2xl font-semibold tracking-tight text-ink">{title}</h3>
+	<TechChips models={models} tech={tech} class="mt-3" />
+	<p class="mt-4 text-[0.95rem] leading-relaxed text-muted">{summary}</p>
+
+	{tags.length > 0 && <p class="mt-4 text-xs text-muted">Serves: {tags.join(" · ")}</p>}
+</RecipeShell>

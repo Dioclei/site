@@ -7,7 +7,6 @@
 @import "@fontsource-variable/dm-sans";
 @import "@fontsource/dm-mono/400.css";
 @import "@fontsource/dm-mono/500.css";
-@import "@fontsource-variable/caveat";
 
 /*
   Design tokens. Every value here becomes a Tailwind utility,
@@ -17,7 +16,6 @@
 	--font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
 	--font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
 	--font-mono: "DM Mono", ui-monospace, monospace;
-	--font-hand: "Caveat Variable", cursive;
 
 	/* Neutrals: warm paper and espresso ink */
 	--color-page: #fbf4ea; /* page background */
@@ -36,14 +34,11 @@
 	--color-peach: #ffd3b6;
 	--color-apricot: #fbb98a;
 	--color-butter: #fbe8a6;
-	--color-sage: #cddbb8;
 	--color-blush: #f6c9c2;
 
-	/* Complementary blues (periwinkle), used sparingly against the oranges */
+	/* Complementary blue (periwinkle) for the model chips */
 	--color-blue: #5b82d9;
 	--color-sky: #9cc0f2;
-	--color-blue-soft: #dfe9fb;
-	--color-blue-deep: #3557a3;
 
 	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -106,29 +101,6 @@
 		opacity: 0.35;
 		mix-blend-mode: multiply;
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .32 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-	}
-
-	/*
-	  Live-switchable chip icons: each chip icon contains every shape; show only the
-	  active one. <html data-chip-icon="…"> is set by ChipIconSwitcher; without it,
-	  the server default (PROJECT_CHIP_ICON, marked .is-default) shows.
-	*/
-	.chip-shape {
-		display: none;
-	}
-	:root:not([data-chip-icon]) .chip-shape.is-default,
-	:root[data-chip-icon="network"] .chip-shape[data-shape="network"],
-	:root[data-chip-icon="triangle"] .chip-shape[data-shape="triangle"],
-	:root[data-chip-icon="square"] .chip-shape[data-shape="square"],
-	:root[data-chip-icon="hexagon"] .chip-shape[data-shape="hexagon"],
-	:root[data-chip-icon="circle"] .chip-shape[data-shape="circle"],
-	:root[data-chip-icon="cube"] .chip-shape[data-shape="cube"],
-	:root[data-chip-icon="hollow-triangle"] .chip-shape[data-shape="hollow-triangle"],
-	:root[data-chip-icon="hollow-square"] .chip-shape[data-shape="hollow-square"],
-	:root[data-chip-icon="hollow-hexagon"] .chip-shape[data-shape="hollow-hexagon"],
-	:root[data-chip-icon="hollow-circle"] .chip-shape[data-shape="hollow-circle"],
-	:root[data-chip-icon="hollow-cube"] .chip-shape[data-shape="hollow-cube"] {
-		display: inline;
 	}
 
 	/* Small uppercase label used for section headings and metadata */

@@ -23,16 +23,12 @@ npm run dev    # http://localhost:4321
 - `src/content/projects/`: one Markdown/MDX file per project. The frontmatter (`title`, `summary`, `date`, `models`, `tech`, `tags`) drives the home timeline (schema in `src/content.config.ts`); the body is the writeup.
 - `src/data/about.ts`: About section text, skills and tech lists.
 - `src/data/tech.ts`: which category each technology belongs to (language, database, library, tool). Add new names here.
-- `src/consts.ts`: site title, top-bar tabs, and which card design, chip style and chip icon the home page uses.
+- `src/consts.ts`: site title, description and top-bar tabs.
 - `src/styles/global.css`: design tokens (colors, fonts) in the `@theme` block.
-- `src/components/cards/`: project cards.
-  - `PaperCard.astro`: the home page card.
-  - `GlassCard.astro`: Card Lab only, kept for comparison.
-  - `variants.ts`: every card design (surface + chip layout).
-  - `PaperShell.astro` / `GlassShell.astro`: the card backgrounds (tape and wobble, frosted glass).
-- `src/components/chips/`: model and tech chips, their styles (`chipStyles.ts`) and icons (`ModelIcon`, `TechIcon`).
-- `src/components/lab/`: helpers used only by the Card Lab.
-- `src/pages/card-lab.astro`: design lab showing every card and chip. Remove it (and its tab) once the design is final.
+- `src/components/cards/`: the project card on the home timeline.
+  - `RecipeCard.astro`: the card's content (number, date, title, chips, description).
+  - `RecipeShell.astro`: the paper itself (washi tape, slight wobble that straightens on hover).
+- `src/components/chips/`: the tech chips under each card title. `chipStyles.ts` sets the look per category (languages orange, models blue, the rest frosted); `TechIcon.astro` draws the category icons.
 - `src/pages/api/`: server endpoints. Everything else is prerendered as static HTML.
 - `src/components/*.vue`: interactive Vue islands (use a `client:*` directive to hydrate).
 

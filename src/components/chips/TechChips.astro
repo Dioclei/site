@@ -1,9 +1,9 @@
 ---
 // One wrapping row of chips for a project's languages, models and other tech.
-// Order: languages → models → databases, libraries, tools.
-// Style: languages orange, models blue, everything else neutral frosted glass.
+// Order: languages → models → databases, libraries, tools (see src/data/tech.ts).
+// Styles per category live in chipStyles.ts; icons in TechIcon.astro.
 import TechIcon from "./TechIcon.astro";
-import { CHIP_STYLES, type ChipStyle } from "./chipStyles";
+import { CHIP_STYLE } from "./chipStyles";
 import { orderedTech, type TechKind } from "../../data/tech";
 
 interface Props {
@@ -14,15 +14,6 @@ interface Props {
 
 const { models, tech, class: className } = Astro.props;
 const items = orderedTech(models, tech);
-
-// Chip style per category (styles live in chipStyles.ts)
-const STYLE_FOR: Record<TechKind, ChipStyle> = {
-	language: "orange",
-	model: "blue",
-	database: "frosted",
-	library: "frosted",
-	tool: "frosted",
-};
 
 const LABEL: Record<TechKind, string> = {
 	language: "Language",
@@ -37,7 +28,7 @@ const LABEL: Record<TechKind, string> = {
 	items.length > 0 && (
 		<ul class:list={["flex flex-wrap gap-2", className]} aria-label="Technologies">
 			{items.map(({ name, kind }) => {
-				const style = CHIP_STYLES[STYLE_FOR[kind]];
+				const style = CHIP_STYLE[kind];
 				return (
 					<li
 						title={LABEL[kind]}
