@@ -12,11 +12,12 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft)).so
 
 <Layout>
 	<!--
-		On desktop, fill the first screen below the header and center the intro in it
-		(-mt-24 cancels main's top padding so the centering isn't pushed down)
+		On desktop, fill the first screen below the header and center the intro on the
+		whole screen: -mt-24 cancels main's top padding, and pb-16 mirrors the 4rem
+		header at the bottom so the intro sits at true screen center.
 	-->
 	<section
-		class="md:relative md:-mt-24 md:flex md:min-h-[calc(100svh-4rem)] md:flex-col md:justify-center"
+		class="md:relative md:-mt-24 md:flex md:min-h-[calc(100svh-4rem)] md:flex-col md:justify-center md:pb-16"
 		aria-labelledby="about-heading"
 	>
 		<h2 id="about-heading" class="sr-only">About</h2>
