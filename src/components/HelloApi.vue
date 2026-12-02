@@ -15,7 +15,7 @@ async function ping() {
 </script>
 
 <template>
-	<div class="rounded-2xl border border-line bg-surface/80 p-5 shadow-[0_10px_30px_-18px_rgb(120_70_30/0.35)] backdrop-blur-sm">
+	<div class="rounded-2xl border border-line bg-surface p-5 text-ink shadow-[0_1px_2px_rgb(0_0_0/0.25),0_20px_40px_-20px_rgb(0_0_0/0.6)]">
 		<div class="flex items-center justify-between gap-4">
 			<span class="kicker">GET /api/hello</span>
 			<button

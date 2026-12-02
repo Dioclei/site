@@ -4,7 +4,9 @@ import { ABOUT } from "../data/about";
 // TODO: swap for your own photo, e.g. `import profile from "../assets/profile.jpg";`
 import profile from "../assets/profile.svg";
 import TechChips from "./chips/TechChips.astro";
-import { FROSTED_CHIP } from "./chips/chipStyles";
+import { NEUTRAL_CHIP } from "./chips/chipStyles";
+
+const skillChip = NEUTRAL_CHIP.stone;
 
 const { name, role, location, bio, skills, models, languages, otherTech } = ABOUT;
 
@@ -17,42 +19,37 @@ const techGroups = [
 ---
 
 <div class="grid items-start gap-10 md:grid-cols-[auto_1fr] md:gap-14">
-	<!-- Photo framed like a print, with a soft peach halo -->
+	<!-- Photo framed like a print, slightly tilted; straightens on hover like the recipe cards -->
 	<div class="relative mx-auto w-40 sm:w-48 md:mx-0 md:w-56">
-		<div
-			aria-hidden="true"
-			class="absolute -inset-4 rounded-3xl bg-peach/80 blur-3xl"
-		>
-		</div>
 		<Image
 			src={profile}
 			alt={`Photo of ${name}`}
 			width={448}
 			loading="eager"
-			class="relative aspect-4/5 w-full rounded-2xl border-[6px] border-paper object-cover shadow-[0_18px_40px_-18px_rgb(120_70_30/0.45)]"
+			class="relative aspect-4/5 w-full -rotate-2 rounded-2xl border-[6px] border-paper object-cover shadow-[0_1px_2px_rgb(0_0_0/0.25),0_24px_48px_-18px_rgb(0_0_0/0.7)] transition-[rotate] duration-900 ease-[cubic-bezier(0.33,1,0.68,1)] hover:rotate-0"
 		/>
 	</div>
 
 	<div class="space-y-8 text-center md:text-left">
 		<div class="space-y-2">
-			<h1 class="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{name}</h1>
-			<p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-deep">
-				{role}<span class="hidden text-muted sm:inline"> · </span><span class="mt-1 block text-muted sm:mt-0 sm:inline">{location}</span>
+			<h1 class="text-4xl font-medium tracking-tight text-chalk sm:text-5xl">{name}</h1>
+			<p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-light">
+				{role}<span class="hidden text-chalk-muted sm:inline"> · </span><span class="mt-1 block text-chalk-muted sm:mt-0 sm:inline">{location}</span>
 			</p>
 		</div>
 
-		<div class="mx-auto max-w-prose space-y-4 leading-relaxed text-muted md:mx-0">
+		<div class="mx-auto max-w-prose space-y-4 leading-relaxed text-chalk-muted md:mx-0">
 			{bio.map((paragraph) => <p>{paragraph}</p>)}
 		</div>
 
 		<dl class="grid gap-6 sm:grid-cols-2">
 			<div class="space-y-3 sm:col-span-2">
-				<dt class="font-mono text-xs uppercase tracking-[0.2em] text-muted">Key skills</dt>
+				<dt class="font-mono text-xs uppercase tracking-[0.2em] text-chalk-muted">Key skills</dt>
 				<dd>
 					<ul class="flex flex-wrap justify-center gap-2 md:justify-start">
 						{
 							skills.map((skill) => (
-								<li class:list={["whitespace-nowrap transition duration-200 ease-out", FROSTED_CHIP.chip, FROSTED_CHIP.hover]}>
+								<li class:list={["whitespace-nowrap transition duration-200 ease-out", skillChip.chip, skillChip.hover]}>
 									{skill}
 								</li>
 							))
@@ -63,9 +60,9 @@ const techGroups = [
 			{
 				techGroups.map(({ label, models, tech }) => (
 					<div class:list={["space-y-3", label === "Other Technologies" && "sm:col-span-2"]}>
-						<dt class="font-mono text-xs uppercase tracking-[0.2em] text-muted">{label}</dt>
+						<dt class="font-mono text-xs uppercase tracking-[0.2em] text-chalk-muted">{label}</dt>
 						<dd>
-							<TechChips models={models} tech={tech} class="justify-center md:justify-start" />
+							<TechChips models={models} tech={tech} surface="stone" class="justify-center md:justify-start" />
 						</dd>
 					</div>
 				))

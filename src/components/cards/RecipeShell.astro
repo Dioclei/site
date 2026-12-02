@@ -1,5 +1,5 @@
 ---
-// The recipe card's paper: white card, washi tape, and a slight wobble that
+// The recipe card's paper: cream card, washi tape, and a slight wobble that
 // straightens on hover. RecipeCard puts its content in the slot.
 import { tilt } from "./helpers";
 
@@ -14,7 +14,7 @@ const { index, class: className = "px-6 pt-7 pb-6" } = Astro.props;
 
 <article
 	class:list={[
-		"relative rounded-lg bg-paper shadow-[0_1px_2px_rgb(120_70_30/0.08),0_18px_40px_-22px_rgb(120_70_30/0.5)] ring-1 ring-line transition-[rotate,box-shadow] duration-900 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:rotate-0 group-hover:shadow-[0_1px_2px_rgb(120_70_30/0.08),0_26px_50px_-22px_rgb(120_70_30/0.55)]",
+		"relative rounded-lg bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.25),0_26px_50px_-20px_rgb(0_0_0/0.65)] ring-1 ring-line transition-[rotate,box-shadow] duration-900 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:rotate-0 group-hover:shadow-[0_1px_2px_rgb(0_0_0/0.25),0_34px_60px_-22px_rgb(0_0_0/0.75)]",
 		tilt(index),
 		className,
 	]}

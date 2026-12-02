@@ -3,16 +3,18 @@
 // Order: languages → models → databases, libraries, tools (see src/data/tech.ts).
 // Styles per category live in chipStyles.ts; icons in TechIcon.astro.
 import TechIcon from "./TechIcon.astro";
-import { CHIP_STYLE } from "./chipStyles";
+import { chipStyle, type ChipSurface } from "./chipStyles";
 import { orderedTech, type TechKind } from "../../data/tech";
 
 interface Props {
 	models: string[];
 	tech: string[];
+	/** What the chips sit on (sets the neutral chip style). Defaults to a paper card. */
+	surface?: ChipSurface;
 	class?: string;
 }
 
-const { models, tech, class: className } = Astro.props;
+const { models, tech, surface = "paper", class: className } = Astro.props;
 const items = orderedTech(models, tech);
 
 const LABEL: Record<TechKind, string> = {
@@ -28,7 +30,7 @@ const LABEL: Record<TechKind, string> = {
 	items.length > 0 && (
 		<ul class:list={["flex flex-wrap gap-2", className]} aria-label="Technologies">
 			{items.map(({ name, kind }) => {
-				const style = CHIP_STYLE[kind];
+				const style = chipStyle(kind, surface);
 				return (
 					<li
 						title={LABEL[kind]}
