@@ -1,5 +1,5 @@
-import type { CardVariant } from "./components/cards";
-import type { ChipStyle, IconShape } from "./components/cards/chipStyles";
+import type { CardVariant } from "./components/cards/variants";
+import type { ChipStyle, IconShape } from "./components/chips/chipStyles";
 
 // Global site metadata, used in <head> tags and the sitemap.
 // TODO: replace with your own name and description.
@@ -10,20 +10,23 @@ export const SITE_DESCRIPTION = "Projects, experiments and writeups.";
 export const NAV_LINKS = [
 	{ href: "/", label: "Home" },
 	{ href: "/about", label: "About" },
-	// Design-lab pages (remove once a design is picked)
-	{ href: "/designs", label: "Card Lab" },
-	{ href: "/design2", label: "Chip Lab" },
+	// Design lab (remove once the design is final)
+	{ href: "/card-lab", label: "Card Lab" },
 ] as const;
 
-// Timeline card design used on the home page.
-// Compare options at /designs (1–5) and /design2 ("paper-tech", "glass-tech", "paper-chips", "glass-chips").
-// Full list: src/components/cards/index.ts
-export const PROJECT_CARD_VARIANT: CardVariant = 1;
+// ── Project cards ─────────────────────────────────────────────────────────────
+// Compare every option at /card-lab.
 
-// Model chip style for cards that show model chips ("paper-chips", "glass-chips").
-// Options: "orange" | "clear-orange" | "stamp" | "blue" | "clear-blue" (see src/components/cards/chipStyles.ts)
+// Card design on the home page timeline (see src/components/cards/variants.ts):
+// "paper-recipe" | "paper-model-chips" | "paper-tech-chips"
+// "glass-recipe" | "glass-model-chips" | "glass-tech-chips"
+export const PROJECT_CARD_VARIANT: CardVariant = "paper-tech-chips";
+
+// Chip style for the "model-chips" layouts (see src/components/chips/chipStyles.ts):
+// "orange" | "clear-orange" | "stamp" | "blue" | "frosted" | "clear-blue"
 export const PROJECT_CHIP_STYLE: ChipStyle = "orange";
 
-// Icon inside each model chip: "network" | "triangle" | "square" | "hexagon" | "circle" | "cube"
+// Icon inside model chips on the "model-chips" layouts:
+// "network" | "triangle" | "square" | "hexagon" | "circle" | "cube"
 // | "hollow-triangle" | "hollow-square" | "hollow-hexagon" | "hollow-circle" | "hollow-cube"
 export const PROJECT_CHIP_ICON: IconShape = "network";

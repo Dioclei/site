@@ -23,16 +23,8 @@ const style: ChipStyleDef = CHIP_STYLES[chipStyle];
 {
 	models.length > 0 && (
 		<ul class:list={["flex flex-wrap gap-2", className]} aria-label="Models">
-			{models.map((model, i) => (
-				<li
-					class:list={[
-						"flex items-center gap-1 whitespace-nowrap transition duration-200 ease-out",
-						style.chip,
-						style.hover,
-						// Stamps sit slightly crooked, alternating direction
-						style.tilt && (i % 2 ? "rotate-1" : "-rotate-1"),
-					]}
-				>
+			{models.map((model) => (
+				<li class:list={["flex items-center gap-1 whitespace-nowrap transition duration-200 ease-out", style.chip, style.hover]}>
 					<ModelIcon
 						shape={icon}
 						class:list={[

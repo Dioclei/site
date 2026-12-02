@@ -1,0 +1,27 @@
+---
+// Card Lab helper: a panel with a paper or glass background, for previewing chips
+// on the same surfaces the cards use.
+import type { CardSurface } from "../cards/variants";
+
+interface Props {
+	surface: CardSurface;
+	label?: string;
+}
+
+const { surface, label } = Astro.props;
+---
+
+<div class="relative isolate">
+	{surface === "glass" && <div aria-hidden="true" class="absolute -inset-3 -z-10 rounded-[2rem] bg-blush opacity-65 blur-2xl" />}
+	<div
+		class:list={[
+			"overflow-x-auto p-6",
+			surface === "paper"
+				? "rounded-lg bg-paper shadow-[0_18px_40px_-22px_rgb(120_70_30/0.5)] ring-1 ring-line"
+				: "rounded-3xl border border-white/70 bg-white/45 shadow-[0_20px_50px_-25px_rgb(120_70_30/0.45)] backdrop-blur-xl",
+		]}
+	>
+		{label && <p class="kicker mb-4">{label}</p>}
+		<slot />
+	</div>
+</div>

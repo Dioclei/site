@@ -1,0 +1,59 @@
+---
+// Glass recipe card: kept for comparison in the Card Lab only (not on the home page).
+// Frozen; changes to the paper card don't need to be mirrored here.
+// `layout` picks what goes under the title (see ChipLayout in variants.ts).
+import type { CollectionEntry } from "astro:content";
+import GlassShell from "./GlassShell.astro";
+import ModelChips from "../chips/ModelChips.astro";
+import TechChips from "../chips/TechChips.astro";
+import type { ChipStyle } from "../chips/chipStyles";
+import type { ChipLayout } from "./variants";
+import { formatDate, recipeNumber } from "./helpers";
+
+interface Props {
+	project: CollectionEntry<"projects">;
+	/** Position in the timeline (0 = newest). */
+	index: number;
+	layout: ChipLayout;
+	/** Chip style for the "model-chips" layout. */
+	chipStyle?: ChipStyle;
+}
+
+const { project, index, layout, chipStyle } = Astro.props;
+const { title, summary, date, models, tech } = project.data;
+
+// What goes in the "Ingredients" list, if the layout has one
+const ingredients = layout === "ingredients" ? [...models, ...tech] : layout === "model-chips" ? tech : [];
+---
+
+<GlassShell>
+	<header class="flex items-center justify-between gap-4">
+		<span class="rounded-full bg-white/70 px-3 py-1 font-mono text-[0.65rem] tracking-[0.2em] text-accent-deep uppercase">
+			Nº {recipeNumber(index)}
+		</span>
+		<time datetime={date.toISOString()} class="kicker">{formatDate(date)}</time>
+	</header>
+
+	<h3 class="mt-4 text-2xl font-semibold tracking-tight text-ink">{title}</h3>
+
+	{layout === "model-chips" && <ModelChips models={models} chipStyle={chipStyle} class="mt-3" />}
+	{layout === "tech-chips" && <TechChips models={models} tech={tech} class="mt-3" />}
+
+	<p class:list={["text-[0.95rem] leading-relaxed text-ink/70", layout === "ingredients" ? "mt-2" : "mt-4"]}>{summary}</p>
+
+	{
+		ingredients.length > 0 && (
+			<div class="mt-5 border-t border-white/70 pt-4">
+				<h4 class="kicker">Ingredients</h4>
+				<ul class="mt-2.5 flex flex-wrap gap-2">
+					{ingredients.map((item) => (
+						<li class="flex items-center gap-1.5 rounded-full border border-white/80 bg-white/60 px-3 py-1 text-sm text-ink">
+							<span aria-hidden="true" class="size-1.5 rounded-full bg-accent" />
+							{item}
+						</li>
+					))}
+				</ul>
+			</div>
+		)
+	}
+</GlassShell>

@@ -1,9 +1,9 @@
 ---
 // Floating control bar that switches the icon in every (switchable) model chip
 // on the page. The choice is saved in localStorage so it survives reloads.
-import ModelIcon from "./cards/ModelIcon.astro";
-import { ICON_SHAPES } from "./cards/chipStyles";
-import { PROJECT_CHIP_ICON } from "../consts";
+import ModelIcon from "./ModelIcon.astro";
+import { ICON_SHAPES } from "./chipStyles";
+import { PROJECT_CHIP_ICON } from "../../consts";
 ---
 
 <!-- Apply a saved choice immediately (before paint) so chips don't flash the default icon -->

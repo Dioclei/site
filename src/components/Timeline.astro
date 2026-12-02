@@ -1,19 +1,22 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { PROJECT_CARD_VARIANT, PROJECT_CHIP_STYLE } from "../consts";
-import { CARDS, type CardVariant } from "./cards";
-import type { ChipStyle } from "./cards/chipStyles";
+import PaperCard from "./cards/PaperCard.astro";
+import GlassCard from "./cards/GlassCard.astro";
+import { CARD_VARIANTS, type CardVariant } from "./cards/variants";
+import type { ChipStyle } from "./chips/chipStyles";
 
 interface Props {
 	projects: CollectionEntry<"projects">[];
-	/** Which card design to use (see src/components/cards/). */
+	/** Which card design to use (see src/components/cards/variants.ts). */
 	variant?: CardVariant;
-	/** Style for the model chips (cards that show them). */
+	/** Chip style for cards with the "model-chips" layout. */
 	chipStyle?: ChipStyle;
 }
 
 const { projects, variant = PROJECT_CARD_VARIANT, chipStyle = PROJECT_CHIP_STYLE } = Astro.props;
-const Card = CARDS[variant];
+const { surface, layout } = CARD_VARIANTS[variant];
+const Card = surface === "paper" ? PaperCard : GlassCard;
 ---
 
 <ol class="relative">
@@ -62,7 +65,7 @@ const Card = CARDS[variant];
 							href={`#${project.id}`}
 							class="group block transition duration-500 ease-out-expo hover:-translate-y-1"
 						>
-							<Card project={project} index={i} side={cardOnRight ? "right" : "left"} chipStyle={chipStyle} />
+							<Card project={project} index={i} layout={layout} chipStyle={chipStyle} />
 						</a>
 					</div>
 				</li>

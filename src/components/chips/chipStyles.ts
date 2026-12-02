@@ -1,5 +1,6 @@
-// Model chip styles and icon shapes. Add a new entry here to try another look.
-// All chips rest flush with the card (no shadow); hover highlights them and adds a slight lift shadow.
+// Chip styles and model-chip icon shapes. Add an entry to try another look; it shows
+// up in the Card Lab automatically. All chips rest flush with the card; hover only
+// highlights them (size and position never change).
 
 /** Shapes available for the small icon inside each model chip. */
 export const ICON_SHAPES = [
@@ -26,8 +27,6 @@ export interface ChipStyleDef {
 	icon: string;
 	/** Hover highlight for the chip (colour/glow only; size and position stay the same). */
 	hover: string;
-	/** Tilt chips slightly, like hand-pressed stamps. */
-	tilt?: boolean;
 }
 
 export const CHIP_STYLES = {
