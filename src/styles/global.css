@@ -45,6 +45,18 @@
 	--color-sky: #9cc0f2;
 
 	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+	/* Gentle up-and-down bob for the scroll cue under the home intro */
+	--animate-bob: bob 2.4s ease-in-out infinite;
+	@keyframes bob {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(6px);
+		}
+	}
 }
 
 @layer base {
@@ -59,6 +71,13 @@
 
 	body {
 		min-height: 100dvh;
+	}
+
+	/* Smooth in-page anchor jumps (the ClientRouter's own page scrolls stay instant) */
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
 	}
 
 	h1,

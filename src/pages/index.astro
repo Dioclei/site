@@ -16,14 +16,34 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft)).so
 		(-mt-24 cancels main's top padding so the centering isn't pushed down)
 	-->
 	<section
-		class="md:-mt-24 md:flex md:min-h-[calc(100svh-4rem)] md:flex-col md:justify-center"
+		class="md:relative md:-mt-24 md:flex md:min-h-[calc(100svh-4rem)] md:flex-col md:justify-center"
 		aria-labelledby="about-heading"
 	>
 		<h2 id="about-heading" class="sr-only">About</h2>
 		<About />
+
+		<!-- Scroll cue: hints there's more below and jumps to the projects -->
+		<a
+			href="#projects"
+			class="absolute inset-x-0 bottom-6 mx-auto hidden w-fit flex-col items-center gap-1 text-chalk-muted transition-colors duration-300 hover:text-accent-light md:flex"
+		>
+			<span class="font-mono text-[0.7rem] uppercase tracking-[0.22em]">See my projects</span>
+			<svg
+				aria-hidden="true"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="size-9 motion-safe:animate-bob"
+			>
+				<path d="m5 9 7 7 7-7"></path>
+			</svg>
+		</a>
 	</section>
 
-	<section class="mt-32" aria-labelledby="projects-heading">
+	<section id="projects" class="mt-32 scroll-mt-28" aria-labelledby="projects-heading">
 		<header class="mb-14 space-y-3 text-center">
 			<h2 id="projects-heading" class="text-3xl font-medium tracking-tight text-chalk sm:text-4xl">
 				Here’s what I’ve been cooking
