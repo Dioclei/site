@@ -7,6 +7,8 @@ import MenuCard from "./MenuCard.astro";
 import FactsLabel from "./FactsLabel.astro";
 import PaperModelChips from "./PaperModelChips.astro";
 import GlassModelChips from "./GlassModelChips.astro";
+import PaperTechChips from "./PaperTechChips.astro";
+import GlassTechChips from "./GlassTechChips.astro";
 
 export const CARDS = {
 	// Round 1 (/designs)
@@ -18,6 +20,9 @@ export const CARDS = {
 	// Round 2 (/design2): model chips under the title
 	"paper-chips": PaperModelChips,
 	"glass-chips": GlassModelChips,
+	// Round 3 (/design2, top): one merged row — languages orange, models blue, rest frosted
+	"paper-tech": PaperTechChips,
+	"glass-tech": GlassTechChips,
 } as const;
 
 export type CardVariant = keyof typeof CARDS;

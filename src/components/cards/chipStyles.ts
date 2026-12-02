@@ -56,6 +56,13 @@ export const CHIP_STYLES = {
 		icon: "opacity-90",
 		hover: "hover:brightness-110 hover:shadow-[0_6px_16px_-6px_rgb(156_192_242/0.6)]",
 	},
+	frosted: {
+		name: "Frosted neutral",
+		// Plain white frosted glass: used for supporting tech (databases, libraries, tools)
+		chip: "rounded-full border border-line bg-white/45 px-3 py-1.25 text-xs font-semibold text-ink/75 backdrop-blur-md",
+		icon: "text-muted",
+		hover: "hover:bg-white/80", // brighten only, no shadow
+	},
 	"clear-blue": {
 		name: "Clear blue",
 		chip: "rounded-full border border-blue/15 bg-linear-to-r from-blue/15 to-sky/10 px-3 py-1.25 text-xs font-semibold text-blue-deep backdrop-blur-md",

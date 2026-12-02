@@ -16,7 +16,7 @@ export const NAV_LINKS = [
 ] as const;
 
 // Timeline card design used on the home page.
-// Compare options at /designs (1–5) and /design2 ("paper-chips", "glass-chips").
+// Compare options at /designs (1–5) and /design2 ("paper-tech", "glass-tech", "paper-chips", "glass-chips").
 // Full list: src/components/cards/index.ts
 export const PROJECT_CARD_VARIANT: CardVariant = 1;
 

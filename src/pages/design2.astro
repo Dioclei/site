@@ -42,7 +42,19 @@ const surfaces = [
 		</p>
 
 		<nav aria-label="Variants" class="mt-8 space-y-2">
-			<div class="flex justify-center">
+			<div class="flex flex-wrap justify-center gap-2">
+				<a
+					href="#paper-tech"
+					class="rounded-full border border-apricot bg-accent-soft px-3.5 py-1 text-sm text-ink transition hover:border-accent"
+				>
+					Merged · paper
+				</a>
+				<a
+					href="#glass-tech"
+					class="rounded-full border border-apricot bg-accent-soft px-3.5 py-1 text-sm text-ink transition hover:border-accent"
+				>
+					Merged · glass
+				</a>
 				<a
 					href="#icons"
 					class="rounded-full border border-line bg-surface px-3.5 py-1 text-sm text-ink transition hover:border-apricot hover:bg-accent-soft"
@@ -67,6 +79,27 @@ const surfaces = [
 			}
 		</nav>
 	</header>
+
+	<!-- Round 3: merged tech chips (languages orange, models blue, everything else frosted) -->
+	{
+		[
+			{ id: "paper-tech", name: "Paper · merged chips" },
+			{ id: "glass-tech", name: "Glass · merged chips" },
+		].map(({ id, name }) => (
+			<section id={id} class="scroll-mt-24 pt-20" aria-labelledby={`${id}-title`}>
+				<div class="mb-12 text-center">
+					<p class="kicker">
+						<code class="normal-case">"{id}"</code>
+					</p>
+					<h2 id={`${id}-title`} class="mt-2 text-3xl font-medium tracking-tight">
+						{name}
+					</h2>
+					<p class="mt-2 font-hand text-2xl text-accent-deep">Languages orange · models blue · libraries, databases &amp; tools frosted</p>
+				</div>
+				<Timeline projects={projects} variant={id as "paper-tech" | "glass-tech"} />
+			</section>
+		))
+	}
 
 	<!-- Icon lab: every chip style x every icon shape, on both card surfaces -->
 	<section id="icons" class="scroll-mt-24 pt-20" aria-labelledby="icons-title">
