@@ -25,8 +25,8 @@ const model: ChipStyle = {
 	hover: "hover:brightness-110 hover:shadow-[0_6px_16px_-6px_rgb(156_192_242/0.6)]",
 };
 
-/** Everything else (databases, libraries, tools): plain white frosted glass. */
-const supporting: ChipStyle = {
+/** Everything else (databases, libraries, tools): plain white frosted glass. Also used for Key skills. */
+export const FROSTED_CHIP: ChipStyle = {
 	chip: "rounded-full border border-line bg-white/45 px-3 py-1.25 text-xs font-semibold text-ink/75 backdrop-blur-md",
 	icon: "text-muted",
 	hover: "hover:bg-white/80",
@@ -35,7 +35,7 @@ const supporting: ChipStyle = {
 export const CHIP_STYLE: Record<TechKind, ChipStyle> = {
 	language,
 	model,
-	database: supporting,
-	library: supporting,
-	tool: supporting,
+	database: FROSTED_CHIP,
+	library: FROSTED_CHIP,
+	tool: FROSTED_CHIP,
 };

@@ -3,13 +3,16 @@ import { Image } from "astro:assets";
 import { ABOUT } from "../data/about";
 // TODO: swap for your own photo, e.g. `import profile from "../assets/profile.jpg";`
 import profile from "../assets/profile.svg";
+import TechChips from "./chips/TechChips.astro";
+import { FROSTED_CHIP } from "./chips/chipStyles";
 
-const { name, role, location, bio, skills, models, technologies } = ABOUT;
+const { name, role, location, bio, skills, models, languages, otherTech } = ABOUT;
 
-// Pill groups shown side by side under Key skills
+// Chip groups under Key skills, using the same chips as the project cards
 const techGroups = [
-	{ label: "AI Models", items: models },
-	{ label: "Technologies", items: technologies },
+	{ label: "AI Models", models, tech: [] },
+	{ label: "Languages", models: [], tech: languages },
+	{ label: "Other Technologies", models: [], tech: otherTech },
 ];
 ---
 
@@ -49,24 +52,20 @@ const techGroups = [
 					<ul class="flex flex-wrap justify-center gap-2 md:justify-start">
 						{
 							skills.map((skill) => (
-								<li class="rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink">{skill}</li>
+								<li class:list={["whitespace-nowrap transition duration-200 ease-out", FROSTED_CHIP.chip, FROSTED_CHIP.hover]}>
+									{skill}
+								</li>
 							))
 						}
 					</ul>
 				</dd>
 			</div>
 			{
-				techGroups.map(({ label, items }) => (
-					<div class="space-y-3">
+				techGroups.map(({ label, models, tech }) => (
+					<div class:list={["space-y-3", label === "Other Technologies" && "sm:col-span-2"]}>
 						<dt class="font-mono text-xs uppercase tracking-[0.2em] text-muted">{label}</dt>
 						<dd>
-							<ul class="flex flex-wrap justify-center gap-2 md:justify-start">
-								{items.map((item) => (
-									<li class="rounded-full border border-apricot/60 bg-accent-soft px-3 py-1 font-mono text-xs text-accent-deep">
-										{item}
-									</li>
-								))}
-							</ul>
+							<TechChips models={models} tech={tech} class="justify-center md:justify-start" />
 						</dd>
 					</div>
 				))
