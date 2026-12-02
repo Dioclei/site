@@ -10,8 +10,9 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path === href 
 	transition:persist
 >
 	<nav class="mx-auto flex h-16 max-w-5xl items-center justify-between px-6" aria-label="Main">
-		<a href="/" aria-label="Home" class="shrink-0 transition-opacity hover:opacity-80">
+		<a href="/" class="flex shrink-0 items-center gap-2.5 transition-opacity hover:opacity-80">
 			<img src="/favicon.svg" alt="" width="28" height="28" />
+			<span class="font-serif text-lg font-semibold tracking-tight text-chalk">Jason’s Cookbook</span>
 		</a>
 
 		<ul class="flex h-full items-stretch gap-5 sm:gap-8">
