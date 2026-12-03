@@ -30,7 +30,10 @@ const projects = defineCollection({
 			cover: image().optional(),
 			coverAlt: z.string().optional(),
 			tags: z.array(z.string()).default([]),
-			/** AI/ML models used (e.g. YOLO, SAM3, Linear Regression); featured prominently on the cards. */
+			/**
+			 * AI/ML models used (e.g. YOLO, SAM3, Linear Regression); featured prominently on the cards.
+			 * A name that matches a model's title or alias (ignoring case) links to its /models page.
+			 */
 			models: z.array(z.string()).default([]),
 			/** Other technologies used (languages, libraries, tools). */
 			tech: z.array(z.string()).default([]),
@@ -39,4 +42,48 @@ const projects = defineCollection({
 		}),
 });
 
-export const collections = { projects };
+/**
+ * Every model, listed alphabetically on /models, each with a wiki-style page at
+ * /models/<id>. Same folder layout as projects:
+ *
+ *   my-model/
+ *     index.md     ← frontmatter + writeup (or index.mdx)
+ *     diagram.png  ← optional images the writeup uses
+ *
+ * The folder name is the URL. Projects link here by listing the model's title
+ * (or one of its aliases) in their `models:`.
+ */
+const models = defineCollection({
+	loader: glob({ base: "./src/content/models", pattern: "*/index.{md,mdx}" }),
+	schema: z.object({
+		/** The name projects use for it, e.g. "CLIP". */
+		title: z.string(),
+		/** One sentence shown on the card and under the title. */
+		summary: z.string(),
+		/** What it does, e.g. "Vision-language" or "Object detection". */
+		task: z.string(),
+		/** Other names projects might use for the same model (matching ignores case). */
+		aliases: z.array(z.string()).default([]),
+		/** The family of research papers, listed oldest first on the model's page. */
+		papers: z
+			.array(
+				z.object({
+					/** Short name of this version, e.g. "SigLIP". */
+					name: z.string(),
+					/** Full paper title. */
+					title: z.string(),
+					/** Who published it, e.g. "OpenAI". */
+					org: z.string(),
+					year: z.number().int(),
+					url: z.url(),
+					/** One line on how it differs from the others. */
+					note: z.string().optional(),
+				}),
+			)
+			.default([]),
+		/** Set to true to hide a model without deleting it. */
+		draft: z.boolean().default(false),
+	}),
+});
+
+export const collections = { projects, models };

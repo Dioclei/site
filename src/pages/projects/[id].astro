@@ -8,17 +8,21 @@ import Layout from "../../layouts/Layout.astro";
 import TechChips from "../../components/chips/TechChips.astro";
 import { formatDate } from "../../components/cards/helpers";
 import { getProjects, type Project } from "../../data/projects";
+import { getModels, modelLinks } from "../../data/models";
 
 export async function getStaticPaths() {
-	const projects = await getProjects();
-	return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+	const [projects, models] = await Promise.all([getProjects(), getModels()]);
+	const links = modelLinks(models);
+	return projects.map((project) => ({ params: { id: project.id }, props: { project, links } }));
 }
 
 interface Props {
 	project: Project;
+	/** Model name → /models page, so the model chips link there. */
+	links: Map<string, string>;
 }
 
-const { project } = Astro.props;
+const { project, links } = Astro.props;
 const { title, summary, date, cover, coverAlt, tags, models, tech } = project.data;
 const { Content } = await render(project);
 ---
@@ -41,7 +45,7 @@ const { Content } = await render(project);
 			</time>
 			<h1 class="text-4xl font-medium tracking-tight text-chalk sm:text-5xl">{title}</h1>
 			<p class="text-lg leading-relaxed text-chalk-muted">{summary}</p>
-			<TechChips models={models} tech={tech} surface="stone" />
+			<TechChips models={models} tech={tech} surface="stone" modelLinks={links} />
 			{tags.length > 0 && <p class="text-sm text-chalk-muted">Serves: {tags.join(" · ")}</p>}
 		</header>
 

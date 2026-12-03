@@ -7,4 +7,5 @@ export const SITE_DESCRIPTION = "Projects, experiments and writeups.";
 export const NAV_LINKS = [
 	{ href: "/", label: "Home" },
 	{ href: "/projects", label: "Projects" },
+	{ href: "/models", label: "Models" },
 ] as const;

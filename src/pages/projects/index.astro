@@ -4,6 +4,7 @@
 // ribbon. Each year's cards sit on a shelf edge.
 import Layout from "../../layouts/Layout.astro";
 import ProjectCard from "../../components/cards/ProjectCard.astro";
+import ShelfEdge from "../../components/ShelfEdge.astro";
 import { getProjects } from "../../data/projects";
 
 const projects = await getProjects();
@@ -43,11 +44,7 @@ for (const project of projects) {
 						))}
 					</ul>
 
-					{/* The shelf edge the cards rest on */}
-					<div
-						aria-hidden="true"
-						class="mt-10 h-2.5 rounded-sm bg-linear-to-b from-[#5a4334] to-[#3a2b21] shadow-[0_14px_24px_-10px_rgb(0_0_0/0.8)]"
-					/>
+					<ShelfEdge />
 				</section>
 			))
 		}

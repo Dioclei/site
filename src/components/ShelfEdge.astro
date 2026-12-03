@@ -1,0 +1,17 @@
+---
+// The wooden shelf edge that a row of cards rests on (/projects and /models).
+interface Props {
+	class?: string;
+}
+
+const { class: className = "mt-10" } = Astro.props;
+---
+
+<div
+	aria-hidden="true"
+	class:list={[
+		"h-2.5 rounded-sm bg-linear-to-b from-[#5a4334] to-[#3a2b21] shadow-[0_14px_24px_-10px_rgb(0_0_0/0.8)]",
+		className,
+	]}
+>
+</div>

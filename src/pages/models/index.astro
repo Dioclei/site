@@ -1,0 +1,44 @@
+---
+// The model shelf: every model sorted by task (see TASK_ORDER in src/data/models.ts), then name, three cards per shelf.
+import Layout from "../../layouts/Layout.astro";
+import ModelCard from "../../components/cards/ModelCard.astro";
+import ShelfEdge from "../../components/ShelfEdge.astro";
+import { getModels, projectsUsing } from "../../data/models";
+import { getProjects } from "../../data/projects";
+
+const [models, projects] = await Promise.all([getModels(), getProjects()]);
+
+const PER_SHELF = 3;
+const shelves = Array.from({ length: Math.ceil(models.length / PER_SHELF) }, (_, i) =>
+	models.slice(i * PER_SHELF, (i + 1) * PER_SHELF),
+);
+---
+
+<Layout title="Models" description="The models I've used, with the papers behind each one.">
+	<header class="mb-16 space-y-3 text-center">
+		<h1 class="text-4xl font-medium tracking-tight text-chalk sm:text-5xl">The pantry</h1>
+		<p class="text-chalk-muted">Every AI model I've worked with</p>
+	</header>
+
+	<div class="space-y-16">
+		{
+			shelves.map((shelf) => (
+				<div>
+					<ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+						{shelf.map((model) => (
+							<li>
+								<a
+									href={`/models/${model.id}`}
+									class="group block h-full transition duration-500 ease-out-expo hover:-translate-y-1"
+								>
+									<ModelCard model={model} usedIn={projectsUsing(model, projects).length} />
+								</a>
+							</li>
+						))}
+					</ul>
+					<ShelfEdge />
+				</div>
+			))
+		}
+	</div>
+</Layout>

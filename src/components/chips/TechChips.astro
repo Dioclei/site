@@ -2,19 +2,24 @@
 // One wrapping row of chips for a project's languages, models and other tech.
 // Order: languages → models → databases, libraries, tools (see src/data/tech.ts).
 // Styles per category live in chipStyles.ts; icons in TechIcon.astro.
+// Pass `modelLinks` (from modelLinks() in src/data/models.ts) to turn model chips that
+// have a /models page into links. Leave it out inside cards that are already a link.
 import TechIcon from "./TechIcon.astro";
 import { chipStyle, type ChipSurface } from "./chipStyles";
 import { orderedTech, type TechKind } from "../../data/tech";
+import { linkFor } from "../../data/models";
 
 interface Props {
 	models: string[];
 	tech: string[];
 	/** What the chips sit on (sets the neutral chip style). Defaults to a paper card. */
 	surface?: ChipSurface;
+	/** Model name → page URL; model chips with a page become links. */
+	modelLinks?: Map<string, string>;
 	class?: string;
 }
 
-const { models, tech, surface = "paper", class: className } = Astro.props;
+const { models, tech, surface = "paper", modelLinks, class: className } = Astro.props;
 const items = orderedTech(models, tech);
 
 const LABEL: Record<TechKind, string> = {
@@ -31,13 +36,18 @@ const LABEL: Record<TechKind, string> = {
 		<ul class:list={["flex flex-wrap gap-2", className]} aria-label="Technologies">
 			{items.map(({ name, kind }) => {
 				const style = chipStyle(kind, surface);
+				const href = kind === "model" && modelLinks ? linkFor(modelLinks, name) : undefined;
+				const Chip = href ? "a" : "span";
 				return (
-					<li
-						title={LABEL[kind]}
-						class:list={["flex items-center gap-1 whitespace-nowrap transition duration-200 ease-out", style.chip, style.hover]}
-					>
-						<TechIcon kind={kind} class:list={["size-3", style.icon]} />
-						{name}
+					<li class="flex">
+						<Chip
+							href={href}
+							title={href ? `${name}: papers and notes` : LABEL[kind]}
+							class:list={["flex items-center gap-1 whitespace-nowrap transition duration-200 ease-out", style.chip, style.hover]}
+						>
+							<TechIcon kind={kind} class:list={["size-3", style.icon]} />
+							{name}
+						</Chip>
 					</li>
 				);
 			})}

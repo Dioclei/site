@@ -43,6 +43,7 @@
 	/* Complementary blue (periwinkle) for the model chips */
 	--color-blue: #5b82d9;
 	--color-sky: #9cc0f2;
+	--color-blue-deep: #3d62b8; /* blue text on light backgrounds (model task labels) */
 
 	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
