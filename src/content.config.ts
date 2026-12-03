@@ -6,12 +6,17 @@ import { z } from "astro/zod";
  * Every project. Each one is listed on /projects and gets its own writeup page at
  * /projects/<id>; the ones marked `featured` are also shown on the home timeline.
  *
- * One project per file in src/content/projects/, either `my-project.md` or, when the
- * writeup has images, a folder `my-project/index.md` with the images next to it.
- * The file or folder name is the URL. The frontmatter drives the cards; the body is the writeup.
+ * One folder per project in src/content/projects/, always the same shape:
+ *
+ *   my-project/
+ *     index.md     ← frontmatter + writeup (or index.mdx)
+ *     cover.png    ← optional cover image, plus any images the writeup uses
+ *
+ * The folder name is the URL. The frontmatter drives the cards; the body is the writeup.
+ * Only `<folder>/index.md(x)` is loaded: a loose `my-project.md` is ignored.
  */
 const projects = defineCollection({
-	loader: glob({ base: "./src/content/projects", pattern: "**/*.{md,mdx}" }),
+	loader: glob({ base: "./src/content/projects", pattern: "*/index.{md,mdx}" }),
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
