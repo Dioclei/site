@@ -50,9 +50,8 @@ const { projects } = Astro.props;
 							]}
 						/>
 
-						{/* TODO: point this at /projects/{id} once project pages exist */}
 						<a
-							href={`#${project.id}`}
+							href={`/projects/${project.id}`}
 							class="group block transition duration-500 ease-out-expo hover:-translate-y-1"
 						>
 							<RecipeCard project={project} index={i} />

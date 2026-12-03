@@ -7,6 +7,7 @@ coverAlt: Layered blue sine waves
 tags: [Placeholder, API]
 models: [SAM3]
 tech: [Python, OpenCV]
+featured: true
 ---
 
 The full writeup for this project goes here.

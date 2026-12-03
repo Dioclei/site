@@ -1,13 +1,12 @@
 ---
-import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import About from "../components/About.astro";
 import Timeline from "../components/Timeline.astro";
 import HelloApi from "../components/HelloApi.vue";
+import { getProjects } from "../data/projects";
 
-const projects = (await getCollection("projects", ({ data }) => !data.draft)).sort(
-	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+// The timeline shows only the flagship projects; /projects lists them all.
+const featured = (await getProjects()).filter((project) => project.data.featured);
 ---
 
 <Layout>
@@ -51,7 +50,15 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft)).so
 			</h2>
 			<p class="text-chalk-muted">Notable projects, newest first</p>
 		</header>
-		<Timeline projects={projects} />
+		<Timeline projects={featured} />
+		<p class="mt-16 text-center">
+			<a
+				href="/projects"
+				class="font-mono text-[0.7rem] uppercase tracking-[0.22em] text-chalk-muted transition-colors duration-300 hover:text-accent-light"
+			>
+				See all projects →
+			</a>
+		</p>
 	</section>
 
 	<section class="mx-auto mt-32 max-w-xl" aria-label="API demo">

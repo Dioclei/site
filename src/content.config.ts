@@ -3,9 +3,12 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 
 /**
- * Projects shown on the home timeline.
- * One Markdown/MDX file per project in src/content/projects/.
- * The frontmatter drives the timeline card; the body is the future writeup.
+ * Every project. Each one is listed on /projects and gets its own writeup page at
+ * /projects/<id>; the ones marked `featured` are also shown on the home timeline.
+ *
+ * One project per file in src/content/projects/, either `my-project.md` or, when the
+ * writeup has images, a folder `my-project/index.md` with the images next to it.
+ * The file or folder name is the URL. The frontmatter drives the cards; the body is the writeup.
  */
 const projects = defineCollection({
 	loader: glob({ base: "./src/content/projects", pattern: "**/*.{md,mdx}" }),
@@ -16,7 +19,9 @@ const projects = defineCollection({
 			summary: z.string(),
 			/** When the project happened; the timeline is sorted newest first. */
 			date: z.coerce.date(),
-			/** Cover image, relative to the Markdown file (optimized at build time). Not shown on the timeline yet. */
+			/** Flagship project: also shown on the home timeline. */
+			featured: z.boolean().default(false),
+			/** Cover image, relative to the Markdown file (optimized at build time). Shown on the writeup page. */
 			cover: image().optional(),
 			coverAlt: z.string().optional(),
 			tags: z.array(z.string()).default([]),

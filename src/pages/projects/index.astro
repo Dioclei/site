@@ -1,0 +1,55 @@
+---
+// The recipe shelf: every project, grouped by year, newest first.
+// All cards are the same size (three per row); featured (flagship) projects get a
+// ribbon. Each year's cards sit on a shelf edge.
+import Layout from "../../layouts/Layout.astro";
+import ProjectCard from "../../components/cards/ProjectCard.astro";
+import { getProjects } from "../../data/projects";
+
+const projects = await getProjects();
+
+// [[2026, [...]], [2025, [...]]]; projects are already newest first
+const byYear = new Map<number, typeof projects>();
+for (const project of projects) {
+	const year = project.data.date.getUTCFullYear();
+	byYear.set(year, [...(byYear.get(year) ?? []), project]);
+}
+---
+
+<Layout title="Projects" description="Every project, from flagship builds to small experiments.">
+	<header class="mb-16 space-y-3 text-center">
+		<h1 class="text-4xl font-medium tracking-tight text-chalk sm:text-5xl">The recipe shelf</h1>
+		<p class="text-chalk-muted">Every project, newest first</p>
+	</header>
+
+	<div class="space-y-20">
+		{
+			[...byYear].map(([year, yearProjects]) => (
+				<section aria-labelledby={`year-${year}`}>
+					<h2 id={`year-${year}`} class="mb-10 font-mono text-sm tracking-[0.22em] text-apricot">
+						{year}
+					</h2>
+
+					<ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+						{yearProjects.map((project) => (
+							<li>
+								<a
+									href={`/projects/${project.id}`}
+									class="group block h-full transition duration-500 ease-out-expo hover:-translate-y-1"
+								>
+									<ProjectCard project={project} />
+								</a>
+							</li>
+						))}
+					</ul>
+
+					{/* The shelf edge the cards rest on */}
+					<div
+						aria-hidden="true"
+						class="mt-10 h-2.5 rounded-sm bg-linear-to-b from-[#5a4334] to-[#3a2b21] shadow-[0_14px_24px_-10px_rgb(0_0_0/0.8)]"
+					/>
+				</section>
+			))
+		}
+	</div>
+</Layout>

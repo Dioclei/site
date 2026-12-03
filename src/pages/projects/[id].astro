@@ -1,0 +1,67 @@
+---
+// A project's writeup page, one per file in src/content/projects/.
+// The header (title, date, tech) sits on the dark page; the writeup itself is
+// printed on a cream recipe sheet, with the cover image at the top.
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import TechChips from "../../components/chips/TechChips.astro";
+import { formatDate } from "../../components/cards/helpers";
+import { getProjects, type Project } from "../../data/projects";
+
+export async function getStaticPaths() {
+	const projects = await getProjects();
+	return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, date, cover, coverAlt, tags, models, tech } = project.data;
+const { Content } = await render(project);
+---
+
+<Layout title={title} description={summary} image={cover?.src}>
+	<article class="mx-auto max-w-3xl">
+		<a
+			href="/projects"
+			class="font-mono text-[0.7rem] uppercase tracking-[0.22em] text-chalk-muted transition-colors duration-300 hover:text-accent-light"
+		>
+			← All projects
+		</a>
+
+		<header class="mt-10 space-y-5">
+			<time
+				datetime={date.toISOString()}
+				class="block font-mono text-[0.7rem] uppercase tracking-[0.22em] text-accent-light"
+			>
+				{formatDate(date)}
+			</time>
+			<h1 class="text-4xl font-medium tracking-tight text-chalk sm:text-5xl">{title}</h1>
+			<p class="text-lg leading-relaxed text-chalk-muted">{summary}</p>
+			<TechChips models={models} tech={tech} surface="stone" />
+			{tags.length > 0 && <p class="text-sm text-chalk-muted">Serves: {tags.join(" · ")}</p>}
+		</header>
+
+		<div
+			class="relative mt-12 overflow-hidden rounded-lg bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.25),0_26px_50px_-20px_rgb(0_0_0/0.65)] ring-1 ring-line"
+		>
+			{
+				cover && (
+					<Image
+						src={cover}
+						alt={coverAlt ?? ""}
+						width={1536}
+						loading="eager"
+						class="aspect-21/9 w-full border-b border-line object-cover"
+					/>
+				)
+			}
+			<div class="prose prose-recipe max-w-none px-6 py-10 sm:px-12 sm:py-14">
+				<Content />
+			</div>
+		</div>
+	</article>
+</Layout>

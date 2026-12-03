@@ -7,6 +7,7 @@ coverAlt: Rotated blue square over a dot grid
 tags: [Placeholder, Tooling]
 models: [RF-DETR, YOLO, Linear Regression]
 tech: [Python, Pandas, Git]
+featured: true
 ---
 
 The full writeup for this project goes here.

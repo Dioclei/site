@@ -7,6 +7,7 @@ coverAlt: Soft blue nebula glow with stars
 tags: [Placeholder, Design]
 models: [CLIP, Linear Regression]
 tech: [Python, Pandas, Matplotlib]
+featured: true
 ---
 
 The full writeup for this project goes here.

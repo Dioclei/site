@@ -3,7 +3,7 @@
 export const formatDate = (date: Date) =>
 	date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
-/** "01", "02", … for the recipe number. */
+/** "01", "02", … for the recipe number (position on the home timeline, top = 01). */
 export const recipeNumber = (index: number) => String(index + 1).padStart(2, "0");
 
 /**
